@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker — трекер привычек</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>🌱 Habit Tracker</h1>
+        <p class="counter" id="today-counter">Выполнено сегодня: 0 из 0</p>
+      </div>
+      <button class="btn" id="theme-toggle" type="button">🌙 Тёмная</button>
+    </header>
+
+    <main>
+      <section aria-label="Добавление привычки">
+        <h2>Новая привычка</h2>
+        <form class="form" id="habit-form">
+          <input class="form__name" id="habit-name" type="text" maxlength="60"
+                 placeholder="Название, например: Зарядка" required>
+          <select id="habit-category">
+            <option value="health">💪 Здоровье</option>
+            <option value="study">📚 Учёба</option>
+            <option value="sport">🏃 Спорт</option>
+            <option value="other">✨ Другое</option>
+          </select>
+          <label class="form__goal">
+            Цель на неделю
+            <input id="habit-goal" type="number" min="1" max="7" value="5" required>
+          </label>
+          <div class="form__actions">
+            <button class="btn btn--primary" id="submit-btn" type="submit">➕ Добавить</button>
+            <button class="btn" id="cancel-edit" type="button" hidden>Отмена</button>
+          </div>
+        </form>
+      </section>
+
+      <nav class="filters" id="filters" aria-label="Фильтр привычек">
+        <button class="btn filter is-active" type="button" data-filter="all">Все</button>
+        <button class="btn filter" type="button" data-filter="done">✅ Выполненные</button>
+        <button class="btn filter" type="button" data-filter="undone">⬜ Невыполненные</button>
+      </nav>
+
+      <section class="list" id="habit-list" aria-label="Список привычек"></section>
+    </main>
+
+    <footer class="footer">
+      Базы данных нету как и бекенда,файлы сохраняются в localstorage
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
